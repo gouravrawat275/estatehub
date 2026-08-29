@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ivory text-ink dark:bg-canvas-dark dark:text-ivory font-sans antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+  ::selection {
+    @apply bg-brass/30;
+  }
+  :focus-visible {
+    outline: 2px solid #B8863B;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-ink dark:bg-ivory px-6 py-2.5 text-sm font-semibold text-ivory dark:text-ink transition-colors hover:bg-brass-dark dark:hover:bg-brass-light disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-full border border-stone-dark dark:border-white/15 bg-transparent px-6 py-2.5 text-sm font-semibold text-ink dark:text-ivory transition-colors hover:bg-stone/50 dark:hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium text-ink-light transition-colors hover:text-ink dark:hover:text-ivory;
+  }
+  .card {
+    @apply rounded-2xl border border-stone/70 bg-surface shadow-card dark:border-white/10 dark:bg-surface-dark;
+  }
+  .input {
+    @apply w-full rounded-lg border border-stone-dark bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-light/60 outline-none transition-shadow focus:border-brass focus:ring-2 focus:ring-brass/30 dark:border-white/15 dark:bg-canvas-dark dark:text-ivory;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink dark:text-ivory;
+  }
+  .section-heading {
+    @apply font-display text-3xl sm:text-4xl text-ink dark:text-ivory;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* line-clamp utilities (Tailwind 3.4 includes these by default, kept explicit for safety) */
+.line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
